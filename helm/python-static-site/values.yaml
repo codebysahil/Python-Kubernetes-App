@@ -1,0 +1,12 @@
+replicaCount: 2
+
+image:
+  repository: 499343032181.dkr.ecr.eu-north-1.amazonaws.com/dev/demo
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 8080
+
+containerPort: 5000

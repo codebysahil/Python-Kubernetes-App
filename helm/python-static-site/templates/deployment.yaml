@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-static-site
+  
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: python-static-site
+  template:
+    metadata:
+      labels:
+        app: python-static-site
+    spec:
+      containers:
+      - name: python-static-site
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        ports:
+        - containerPort: {{ .Values.containerPort }}
+        resources: 
+          requests: 
+            cpu: "1m"
+            memory: "2Mi"
+          limits:
+            cpu: "1"
+            memory: "5Mi"

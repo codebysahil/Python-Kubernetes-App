@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-static-site
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: python-static-site
+  ports:
+  - port: {{ .Values.service.port }}
+    targetPort: {{ .Values.containerPort }}
